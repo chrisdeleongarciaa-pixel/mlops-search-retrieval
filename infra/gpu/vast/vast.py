@@ -47,6 +47,14 @@ PROFILES = {
     # setup, downloads and the oracle about 0.85 h.
     "B-oracle": {"fixed_h": 0.85, "gpu_h": 5.33, "cpu_h": 0.0, "download_gb": 12.0,
                  "min": {"cpu_ram": 45_000, "disk_space": 100, "cpu_cores_effective": 8}, "disk": 100},
+    # Research agent sessions (infra/gpu/agent/README.md): one 80 GB A100 for vLLM, the TEI encoder,
+    # the rerankers and Prompt Guard. Planning figures, not measurements; the guard's budget binds.
+    "AGENT-A": {"fixed_h": 1.5, "gpu_h": 0.5, "cpu_h": 0.5, "download_gb": 60.0, "gpu_names": ["A100 SXM4", "A100 PCIE"],
+                "min": {"cpu_ram": 60_000, "disk_space": 160, "cpu_cores_effective": 12, "gpu_ram": 79_000}, "disk": 160},
+    "AGENT-B": {"fixed_h": 0.3, "gpu_h": 1.5, "cpu_h": 0.0, "download_gb": 0.0, "gpu_names": ["A100 SXM4", "A100 PCIE"],
+                "min": {"cpu_ram": 60_000, "disk_space": 160, "cpu_cores_effective": 12, "gpu_ram": 79_000}, "disk": 160},
+    "AGENT-C": {"fixed_h": 0.3, "gpu_h": 1.5, "cpu_h": 0.0, "download_gb": 0.0, "gpu_names": ["A100 SXM4", "A100 PCIE"],
+                "min": {"cpu_ram": 60_000, "disk_space": 160, "cpu_cores_effective": 12, "gpu_ram": 79_000}, "disk": 160},
 }
 
 
@@ -104,6 +112,8 @@ def search(phase: str) -> list[dict]:
              "limit": 200, "allocated_storage": profile["disk"]}
     for field, minimum in profile["min"].items():
         query[field] = {"gte": minimum}
+    if "gpu_names" in profile:
+        query["gpu_name"] = {"in": profile["gpu_names"]}
     result = call("POST", "/bundles/", query)
     if not result:
         raise RuntimeError("The offer search returned nothing")
