@@ -4,12 +4,12 @@
 
 ## Executed on CPU (2026-12-18)
 
-Runtime: CPython 3.12, the CPU, ANN and agent locks installed together with `--require-hashes` in a fresh virtual environment (the CI install).
+Runtime: CPython 3.12, the CPU, PDF, ANN and agent locks installed together with `--require-hashes` in a fresh virtual environment (the Tests workflow's install). The agent lock conflicts with the dense-encoder lock (packaging, idna), so the witness workflow runs `tests/agent` in a separate environment.
 
 | Check | Outcome |
 | --- | --- |
-| `python -m unittest discover -s tests/unit` | 79 tests, OK (30 new: store, graph, API) |
-| `python -m unittest discover -s tests/contract` | 33 tests, OK (6 new: MCP tool contract through the SDK client, in memory) |
+| `python -m unittest discover -s tests/unit` and `-s tests/contract` | 49 and 27 tests, OK (unchanged suites) |
+| `python -m unittest discover -s tests/agent` | 36 tests, OK (new: store, MCP tool contract through the SDK client, graph, API) |
 | `python -m unittest discover -s evaluation` | 127 tests, OK (14 new: SciFact metrics, bench, injection suite, MCP over Streamable HTTP) |
 | SciFact metrics against the official evaluator (allenai/scifact 68b98a5, `verisci/evaluate/lib/metrics.py`), 200 generated gold/prediction sets | Maximum absolute difference 0.0 on all twelve precision, recall and F1 values. `evaluation/crosscheck_scifact_official.py` |
 | Record → replay of a concurrent agent run (two questions, reflection on) | `run.trec` and `per-query.jsonl` byte-identical; a request changed by one space fails the replay |

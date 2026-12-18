@@ -18,11 +18,11 @@ An agent that finds papers, checks claims and answers questions over the LitSear
 
 | ID | Requirement | Test |
 | --- | --- | --- |
-| ST-01 | Chunks are ordered, non-overlapping byte ranges within the limit that lose no content and split no code point. | `tests/unit/test_paperstore.py` (random multibyte text, calculated example) |
+| ST-01 | Chunks are ordered, non-overlapping byte ranges within the limit that lose no content and split no code point. | `tests/agent/test_paperstore.py` (random multibyte text, calculated example) |
 | ST-02 | The generation ignores insertion order and changes with content; tampering is detected. | `test_paperstore.py` |
-| MCP-01..05 | Schemas enforced; hits exist with generations; passages verifiable; reranking served or refused; mismatch fails. | `tests/contract/test_mcp_tools.py` |
+| MCP-01..05 | Schemas enforced; hits exist with generations; passages verifiable; reranking served or refused; mismatch fails. | `tests/agent/test_mcp_tools.py` |
 | MCP-06 | The agent works over Streamable HTTP with concurrent runs on one session, against the retrieval service's HTTP contract. | `evaluation/test_mcp_http.py` |
-| AG-01 | With no reflection and no selection, the agent's ranking equals B1. | `tests/unit/test_agent.py` |
+| AG-01 | With no reflection and no selection, the agent's ranking equals B1. | `tests/agent/test_agent.py` |
 | AG-02..04 | Reflection bounded, queries never repeated; seed candidates kept; budgets end a run with what it has. | `test_agent.py` |
 | AG-05..07 | Answers cite only passages read in the run; unsupported sentences are rewritten once or dropped; fewer than two verified sentences abstain. | `test_agent.py` |
 | AG-08 | Verifier indices are in range and agree with the label; one repair. | `test_agent.py` |
@@ -32,7 +32,7 @@ An agent that finds papers, checks claims and answers questions over the LitSear
 | AB-01..04 | Calculated find measures; byte-identical replay; failed runs score zero and stay counted; labels outside the RunKey, dev and test twins share the frozen digest. | `evaluation/test_agent_bench.py` |
 | SF-01 | SciFact metrics equal the official evaluator's. | `evaluation/test_scifact_metrics.py` (calculated), `crosscheck_scifact_official.py` (official code, recorded) |
 | ADV-01..03 | Clopper-Pearson and paired intervals on calculated values; deterministic cases on distinct papers. | `evaluation/test_adversarial.py` |
-| API-01..04 | Run and state by run ID; SSE order; key and rate limit; feedback validation. | `tests/unit/test_agent_api.py` |
+| API-01..04 | Run and state by run ID; SSE order; key and rate limit; feedback validation. | `tests/agent/test_agent_api.py` |
 
 ## Preregistration
 

@@ -17,7 +17,7 @@ import threading
 import time
 import unittest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tests" / "unit"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tests" / "agent"))
 
 from search_retrieval.agent.graph import run_agent  # noqa: E402
 from search_retrieval.agent.tools import McpTools  # noqa: E402

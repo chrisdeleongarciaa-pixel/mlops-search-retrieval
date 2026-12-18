@@ -61,6 +61,15 @@ jobs:
           python -m pip install --no-deps --no-build-isolation -e .
           python -B -m unittest discover -s tests/unit -v
           python -B -m unittest discover -s tests/contract -v
+      - name: Agent tests in their own environment (the agent lock cannot share one with the dense lock)
+        run: |
+          python -m venv "$RUNNER_TEMP/agent-venv"
+          "$RUNNER_TEMP/agent-venv/bin/python" -m pip install --require-hashes --only-binary=:all: \
+            -r config/requirements-cpu-linux-amd64.lock -r config/requirements-agent-linux-amd64.lock
+          "$RUNNER_TEMP/agent-venv/bin/python" -m pip install --no-deps --no-build-isolation -e .
+          "$RUNNER_TEMP/agent-venv/bin/python" -B -m unittest discover -s tests/agent -v
+      - name: Paired bootstrap tests
+        run: |
           python -B -m unittest discover -s evaluation -p test_paired_bootstrap.py -v
       - name: Start the pinned services and check feed and search
         run: |

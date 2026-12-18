@@ -15,11 +15,7 @@ from search_retrieval.agent.tools import McpTools, ToolFailed
 from search_retrieval.mcp_server.server import Catalog, create_server
 from search_retrieval.paperstore.chunking import digest
 
-import sys
-from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).parents[1] / "unit"))
-from agent_fixtures import PAPERS, LexicalBackend, make_store, server  # noqa: E402
+from agent_fixtures import PAPERS, LexicalBackend, make_store, server
 
 
 def run(coroutine):
