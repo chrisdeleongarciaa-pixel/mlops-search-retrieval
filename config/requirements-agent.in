@@ -1,0 +1,14 @@
+# Research agent (docs/contracts/research-agent.md): graph, MCP server and client, API, tracing.
+# Compiled against the CPU and ANN locks so that the three install together in CI.
+langgraph==1.3.5
+langgraph-checkpoint-postgres==3.3.0
+mcp==2.3.0
+fastapi==0.168.3
+uvicorn==0.58.0
+pydantic==2.14.4
+httpx==0.29.0
+opentelemetry-sdk==1.46.2
+opentelemetry-exporter-otlp-proto-http==1.46.2
+opentelemetry-instrumentation-fastapi==0.67b2
+openinference-instrumentation-langchain==0.1.94
+psycopg-pool==3.3.4
