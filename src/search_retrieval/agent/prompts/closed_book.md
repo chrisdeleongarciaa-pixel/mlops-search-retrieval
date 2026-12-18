@@ -1,0 +1,1 @@
+List the titles of published papers that answer the research question, from memory, without searching. Give at most 20 titles, most relevant first, each exactly as you believe it was published. Return an empty list if you do not know any.

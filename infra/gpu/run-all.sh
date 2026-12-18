@@ -260,10 +260,16 @@ phase_b() {
         --right-ranker run --metric RR@10 > '$WORK/reports/bm25-calibration.json'"
 }
 
+# shellcheck source=agent/phase.sh
+. infra/gpu/agent/phase.sh
+
 for phase in $PHASES; do
     case "$phase" in
         A) phase_a ;;
         B) phase_b ;;
+        AGENT-A) phase_agent_a ;;
+        AGENT-B) phase_agent_b ;;
+        AGENT-C) phase_agent_c ;;
         *) echo "Unknown phase $phase" >&2; exit 1 ;;
     esac
 done

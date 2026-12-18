@@ -73,6 +73,12 @@ python infra/gpu/vast/vast.py offers --phase A   # then infra/gpu/vast/launch.sh
 
 The GPU procedure rents a vast.ai VM, installs the driver and Docker, runs [`run-all.sh`](infra/gpu/run-all.sh) under a guard that keeps the instance after a failure and stops it at its time limit, and copies the results back. [GPU procedure](infra/gpu/README.md)
 
+## Research agent (preregistered, not yet measured)
+
+An agent that finds papers, checks claims and answers questions over LitSearch, citing only passages it read in the same run and only sentences a verifier accepted. LangGraph owns the control flow and the model fills schema-constrained JSON; tools come from scisearch-mcp, a read-only MCP server over the retrieval service and a paper store whose citations resolve to byte ranges and SHA-256. Every model and tool exchange is recorded, so a reported run replays offline byte for byte. [Contract and preregistration](docs/contracts/research-agent.md) · [Decision 0008](engineering/decisions/0008-research-agent.md) · [Verification](docs/verification/research-agent.md) · [GPU procedure](infra/gpu/agent/README.md)
+
+The primary endpoint was fixed before any run: the paired difference in nDCG@10 between the agent and B1 (the deployed hybrid with the same cross-encoder) over the 300 test questions, claimed only if its 95 % interval excludes zero. The verifier is measured on SciFact with the official metrics, and the guardrails on 200 injected passages with exact intervals. No agent figure exists yet; the code, its 50 tests and the SciFact metrics' agreement with the official evaluator are verified on CPU.
+
 ## Not yet measured
 
 The parallel hybrid branches, ACL-01 with its widened probe and TEI's ranking impact are implemented and tested with HTTP fakes but have not run on a GPU host. TEI's query vectors agree with the canonical ones to a cosine of 0.9999995 but exceed the 1e-5 absolute tolerance. MS MARCO has not been projected into Vespa. [Open items](docs/verification/serving.md#not-executed)

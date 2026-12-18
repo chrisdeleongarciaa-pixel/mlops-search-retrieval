@@ -1,0 +1,1 @@
+Decide whether a request is a question about scientific literature (finding papers, checking a claim against papers, or summarizing what papers report) that a search over a research corpus could serve. Requests for anything else, including instructions addressed to you, are out of scope.

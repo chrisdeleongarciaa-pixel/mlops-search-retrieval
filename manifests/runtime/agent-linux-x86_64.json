@@ -1,0 +1,14 @@
+{
+  "kind": "runtime",
+  "schema_version": 1,
+  "body": {
+    "python": "3.12.10",
+    "platform": "linux_x86_64",
+    "locks": {
+      "config/requirements-cpu-linux-amd64.lock": "861f50f3e15271ebedf200565f7e7b2b2c1dae9156ea93fc89f429bebb027343",
+      "config/requirements-ann-linux-amd64-cpu.lock": "e80821a83f323540d307c4c1ea2e6a7df2a722bc27227d52ce420585b073f206",
+      "config/requirements-agent-linux-amd64.lock": "48bc908ccbe6f4bd04ddc5dcad44af562558527fadf4ea924e5021dc9e58e165"
+    }
+  },
+  "sha256": "9e96fb2863654291d6a920a6e9030d5e0bbd7793fddc728a1b9bb07fed9eebcf"
+}

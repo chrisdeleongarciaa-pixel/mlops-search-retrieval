@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   tests:
-    name: Unit, contract, evaluation and GPU-tooling tests (CPU)
+    name: Unit, contract, evaluation, agent and GPU-tooling tests (CPU)
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -27,13 +27,16 @@ jobs:
           python -m pip install --require-hashes --only-binary=:all: \
             -r config/requirements-cpu-linux-amd64.lock \
             -r config/requirements-pdf.lock \
-            -r config/requirements-ann-linux-amd64-cpu.lock
+            -r config/requirements-ann-linux-amd64-cpu.lock \
+            -r config/requirements-agent-linux-amd64.lock
           python -m pip install --no-deps --no-build-isolation -e .
       - name: Unit and contract tests
         run: |
           python -B -m unittest discover -s tests/unit -v
           python -B -m unittest discover -s tests/contract -v
-      - name: Evaluation tests (oracle, ANN sweeps, fusion, serving with HTTP fakes, load, ACL-01)
+      - name: Agent tests (paper store, MCP tools, graph, API)
+        run: python -B -m unittest discover -s tests/agent -v
+      - name: Evaluation tests (oracle, ANN sweeps, fusion, serving with HTTP fakes, load, ACL-01, agent bench, MCP over HTTP)
         env:
           PYTHONUTF8: "1"
         run: python -B -m unittest discover -s evaluation -v
@@ -41,4 +44,4 @@ jobs:
         run: |
           python -B -m unittest discover -s infra/gpu/vast -v
           bash infra/gpu/test_watchdog.sh
-          for script in infra/gpu/*.sh infra/gpu/vast/*.sh; do bash -n "$script"; done
+          for script in infra/gpu/*.sh infra/gpu/vast/*.sh infra/gpu/agent/*.sh; do bash -n "$script"; done
